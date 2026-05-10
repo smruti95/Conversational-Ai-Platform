@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: hsl(250, 84%, 67%);
+  --primary-hover: hsl(250, 84%, 60%);
+  --bg: hsl(240, 10%, 4%);
+  --surface: hsl(240, 10%, 8%);
+  --surface-secondary: hsl(240, 10%, 12%);
+  --text: hsl(0, 0%, 98%);
+  --text-muted: hsl(0, 0%, 70%);
+  --border: hsla(0, 0%, 100%, 0.1);
+  --glass: hsla(240, 10%, 8%, 0.7);
+  --glass-border: hsla(0, 0%, 100%, 0.05);
+  --accent: hsl(180, 100%, 50%);
+  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='light'] {
+  --bg: hsl(240, 10%, 96%);
+  --surface: hsl(0, 0%, 100%);
+  --surface-secondary: hsl(240, 10%, 90%);
+  --text: hsl(240, 10%, 10%);
+  --text-muted: hsl(240, 10%, 40%);
+  --border: hsla(240, 10%, 10%, 0.1);
+  --glass: hsla(0, 0%, 100%, 0.7);
+  --glass-border: hsla(240, 10%, 10%, 0.05);
+  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  overflow: hidden; /* We'll scroll inside specific containers */
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition);
+}
+
+input {
+  outline: none;
+  border: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-secondary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
